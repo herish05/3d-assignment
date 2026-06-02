@@ -1,0 +1,27 @@
+:root { --neon: #00f2ff; --bg: #050505; }
+body { margin: 0; background: var(--bg); font-family: 'Inter', sans-serif; color: white; overflow: hidden; }
+#app-ui { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+nav { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 30px 50px; pointer-events: auto; 
+}
+.logo { font-size: 24px; font-weight: 800; letter-spacing: 3px; }
+.logo span { color: var(--neon); }
+.status-pill { 
+    background: rgba(0,242,255,0.1); border: 1px solid var(--neon); 
+    padding: 5px 15px; border-radius: 20px; font-size: 12px; 
+}
+
+.controls { 
+    position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); 
+    display: flex; gap: 20px; pointer-events: auto; 
+}
+.card { 
+    background: rgba(255,255,255,0.03); backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1); padding: 20px; width: 200px;
+    border-radius: 15px; cursor: pointer; transition: 0.4s;
+}
+.card:hover { border-color: var(--neon); background: rgba(0,242,255,0.05); transform: translateY(-10px); }
+.card h3 { margin: 0 0 10px 0; font-size: 18px; color: var(--neon); }
+.card p { margin: 0; font-size: 13px; opacity: 0.6; line-height: 1.4; }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexSim | Interactive 3D Room</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #000; }
+        #ui { 
+            position: absolute; top: 20px; left: 20px; z-index: 10; 
+            display: flex; flex-direction: column; gap: 15px; 
+        }
+        .btn-group { display: flex; gap: 10px; }
+        button { 
+            padding: 12px 20px; cursor: pointer; 
+            background: rgba(255, 255, 255, 0.1); color: white; 
+            border: 1px solid rgba(0, 242, 255, 0.4); border-radius: 8px; 
+            font-weight: bold; backdrop-filter: blur(10px); transition: 0.3s;
+        }
+        button:hover { background: #00f2ff; color: black; box-shadow: 0 0 15px #00f2ff; }
+        .hint { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="btn-group">
+            <button id="lightBtn" onclick="toggleLight()">💡 Toggle Light</button>
+            <button onclick="resetCamera()">🏠 Reset View</button>
+        </div>
+        <div class="hint">Drag the objects on the table!</div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
