@@ -2,33 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexSim | Interactive 3D Room</title>
+    <title>NexSim | Interactive Smart Room</title>
     <style>
         body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #000; }
-        #ui { 
-            position: absolute; top: 20px; left: 20px; z-index: 10; 
-            display: flex; flex-direction: column; gap: 15px; 
-        }
-        .btn-group { display: flex; gap: 10px; }
-        button { 
-            padding: 12px 20px; cursor: pointer; 
-            background: rgba(255, 255, 255, 0.1); color: white; 
-            border: 1px solid rgba(0, 242, 255, 0.4); border-radius: 8px; 
-            font-weight: bold; backdrop-filter: blur(10px); transition: 0.3s;
-        }
-        button:hover { background: #00f2ff; color: black; box-shadow: 0 0 15px #00f2ff; }
-        .hint { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 5px; }
+        #ui { position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; flex-direction: column; gap: 15px; max-width: 300px;}
+        .panel { background: rgba(0, 0, 0, 0.8); padding: 15px; border-radius: 12px; border: 1px solid rgba(0, 242, 255, 0.3); backdrop-filter: blur(10px); color: white; }
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        button { padding: 10px 15px; cursor: pointer; background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(0, 242, 255, 0.4); border-radius: 6px; font-size: 12px; transition: 0.3s; flex-grow: 1; text-align: center; }
+        button:hover { background: #00f2ff; color: black; }
+        h3 { margin: 0 0 10px 0; font-size: 14px; color: #00f2ff; text-transform: uppercase; }
+        #controls-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 20px; font-size: 12px; display: none; }
     </style>
 </head>
 <body>
     <div id="ui">
-        <div class="btn-group">
-            <button id="lightBtn" onclick="toggleLight()">💡 Toggle Light</button>
-            <button onclick="resetCamera()">🏠 Reset View</button>
+        <div class="panel">
+            <h3>Lighting & Environment</h3>
+            <div class="btn-group">
+                <button onclick="toggleLightMode()" id="lightModeBtn">🌙 Light Mode: OFF</button>
+            </div>
+            <div class="btn-group">
+                <button onclick="toggleMainLights()">Ceiling Grid</button>
+                <button onclick="toggleNeon()">Neon Mood</button>
+                <button onclick="toggleYellowLights()">Warm Lights</button>
+            </div>
         </div>
-        <div class="hint">Drag the objects on the table!</div>
+        <div class="panel">
+            <h3>Room Systems</h3>
+            <div class="btn-group">
+                <button onclick="toggleProjector()">Projector</button>
+                <button onclick="toggleFans()">Fans</button>
+                <button onclick="toggleWalkthrough()" id="walkBtn">🚶 Walkthrough: OFF</button>
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Camera Views</h3>
+            <div class="btn-group">
+                <button onclick="setView('wide')">Wide</button>
+                <button onclick="setView('table')">Table</button>
+                <button onclick="setView('screen')">Screen</button>
+            </div>
+        </div>
     </div>
+    <div id="controls-hint">Use W, A, S, D to walk | Mouse to look</div>
 
     <script type="importmap">
         {
